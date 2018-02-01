@@ -1,5 +1,22 @@
 # OpenAL Programmer's Guide - Versions 1.0 and 1.1
 
+## Table of Contents
+* [About this Document](#about-this-document)
+    + [Introduction](#introduction)
+    + [Intended Audience](#intended-audience)
+	+ [Other OpenAL Resources](#other-openal-resources)
+* [Introduction to OpenAL](#introduction-to-openal)
+    + [Objects](#objects)
+    + [Device Enumeration](#device-enumeration)
+    + [Initializing/Exiting](#initializing-exiting)
+    + [Listener properties](#listener-properties)
+    + [Buffer Properties](#buffer-properties)
+    + [Source Properties](#source-properties)
+    + [Queuing Buffers on a Source](#queuing-buffers-on-a-source)
+    + [Doppler Shift](#doppler-shift)
+    + [Error Handling](#error-handling)
+    + [Extensions](#extensions)
+
 ## About this Document
 ### Introduction
 OpenAL is a cross-platform three-dimensional audio API. The API’s primary
@@ -376,7 +393,9 @@ the speed of sound and Doppler factor. `AL_DOPPLER_FACTOR` is a simple scaling
 of source and listener velocities to exaggerate or deemphasize the Doppler
 (pitch) shift resulting from the calculation.
 
-<h4 id="alDopplerFactor">void alDopplerFactor(ALfloat dopplerFactor)</h4>
+```cpp
+void alDopplerFactor(ALfloat dopplerFactor);
+```
 
 A negative value will result in an `AL_INVALID_VALUE` error, the command is then
 ignored. The default value is 1. The current setting can be queried using
@@ -385,3 +404,60 @@ ignored. The default value is 1. The current setting can be queried using
 `AL_SPEED_OF_SOUND` allows the application to change the reference (propagation)
 speed used in the Doppler calculation.  The source and listener velocities
 should be expressed in the same units as the speed of sound.
+
+```cpp
+void alSpeedOfSound(ALfloat speed);
+```
+
+A negative or zero value will result in an `AL_INVALID_VALUE` error, and the
+command is ignored. The default value is 343.3 (appropriate for velocity units
+of meters and air as the propagation medium). The current setting can be queried
+using `alGetFloat{v}` and `AL_SPEED_OF_SOUND`.
+
+Distance and velocity units are completely independent of one another (so you
+could use different units for each if desired).  If an OpenAL application
+doesn't want to use Doppler effects, then leaving all velocities at zero will
+achieve that result.
+
+### Error Handling
+The error state of OpenAL can be retrieved at any time using
+[alGetError](#alGetError).  [alGetError](#alGetError) clears the error state of
+OpenAL when it is called, so it is common for an OpenAL application to call
+[alGetError](#alGetError) at the beginning of a critical operation to clear the
+error state, perform the critical operation, and then use
+[alGetError](#alGetError) again to test whether or not an error occurred.
+
+Error Codes:
+
+| Error Code           | Description |
+| -------------------- | ----------- |
+| AL_NO_ERROR          | there is not currently an error |
+| AL_INVALID_NAME      | a bad name (ID) was passed to an OpenAL function |
+| AL_INVALID_ENUM      | an invalid enum value was passed to an OpenAL function |
+| AL_INVALID_VALUE     | an invalid value was passed to an OpenAL function |
+| AL_INVALID_OPERATION | the requested operation is not valid |
+| AL_OUT_OF_MEMORY     | the requested operation resulted in OpenAL running out of memory |
+
+Example:
+
+```cpp
+alGetError();  // Clear Error Code
+
+// Generate Buffers
+alGenBuffers(NUM_BUFFERS, g_Buffers);
+if ((error = alGetError()) != AL_NO_ERROR)
+{
+    DisplayALError("alGenBuffers :", error);
+    exit(-1);
+}
+```
+
+### Extensions
+OpenAL has an extension mechanism that can be used by OpenAL vendors to add new
+features to the API.  Creative Labs have added a number of extensions including
+EAX, X-RAM, Multi Channel Buffer playback, and most recently an Effect Extension
+(EFX).  To determine if an extension is available the application can use either
+[alIsExtensionPresent](#alIsExtensionPresent) or
+[alcIsExtensionPresent](#alcIsExtensionPresent) depending on the type of
+extension.  The Appendices contain more details about some of Creative’s
+extensions to OpenAL.
