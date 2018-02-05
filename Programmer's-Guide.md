@@ -1,40 +1,27 @@
 # OpenAL Programmer's Guide - Versions 1.0 and 1.1
 
 ## Table of Contents
-  * [About this Document](#about-this-document)
-    + [Introduction](#introduction)
-    + [Intended Audience](#intended-audience)
-    + [Other OpenAL Resources](#other-openal-resources)
-  * [Introduction to OpenAL](#introduction-to-openal)
-    + [Objects](#objects)
-    + [Device Enumeration](#device-enumeration)
-    + [Initializing/Exiting](#initializing-exiting)
-    + [Listener properties](#listener-properties)
-    + [Buffer Properties](#buffer-properties)
-    + [Source Properties](#source-properties)
-    + [Queuing Buffers on a Source](#queuing-buffers-on-a-source)
-    + [Doppler Shift](#doppler-shift)
-    + [Error Handling](#error-handling)
-    + [Extensions](#extensions)
-  * [Buffer Functions](#buffer-functions)
-    + [Properties](#properties)
-    + [Functions](#functions)
-      - [alGenBuffers](#algenbuffers)
-      - [alDeleteBuffers](#aldeletebuffers)
-      - [alIsBuffer](#alisbuffer)
-      - [alBufferData](#albufferdata)
-      - [alBufferf](#albufferf)
-      - [alBuffer3f](#albuffer3f)
-      - [alBufferfv](#albufferfv)
-      - [alBufferi](#albufferi)
-      - [alBuffer3i](#albuffer3i)
-      - [alBufferiv](#albufferiv)
-      - [alGetBufferf](#algetbufferf)
-      - [alGetBuffer3f](#algetbuffer3f)
-      - [alGetBufferfv](#algetbufferfv)
-      - [alGetBufferi](#algetbufferi)
-      - [alGetBuffer3i](#algetbuffer3i)
-      - [alGetBufferiv](#algetbufferiv)
+* [About this Document](#about-this-document)
+  + [Introduction](#introduction)
+  + [Intended Audience](#intended-audience)
+  + [Other OpenAL Resources](#other-openal-resources)
+* [Introduction to OpenAL](#introduction-to-openal)
+  + [Objects](#objects)
+  + [Device Enumeration](#device-enumeration)
+  + [Initializing/Exiting](#initializing-exiting)
+  + [Listener properties](#listener-properties)
+  + [Buffer Properties](#buffer-properties)
+  + [Source Properties](#source-properties)
+  + [Queuing Buffers on a Source](#queuing-buffers-on-a-source)
+  + [Doppler Shift](#doppler-shift)
+  + [Error Handling](#error-handling)
+  + [Extensions](#extensions)
+* [Buffer Functions](#buffer-functions)
+  + [Properties](#properties)
+  + [Functions](#functions)
+* [Source Functions](#source-functions)
+  + [Properties](#properties-1)
+  + [Functions](#functions-1)
 
 ## About this Document
 ### Introduction
@@ -84,7 +71,7 @@ not part of a specific context – they are shared among all contexts on one
 device.
 
 ### Device Enumeration
-The function call to open a device, [alcOpenDevice](#alcOpenDevice), takes a
+The function call to open a device, [alcOpenDevice](#alcopendevice), takes a
 string as input.  The string should contain either the name of a valid OpenAL
 rendering device, or `NULL` to request the default device.
 
@@ -97,7 +84,7 @@ OpenAL’s [Enumeration extension](#enumeration-extension) makes this possible.
 
 The Enumeration extension allows the programmer to retrieve a string listing the
 names of available devices.  It can also provide the name of the default device.
-Use [alcGetString](#alcGetString) with the device property set to `NULL`, and
+Use [alcGetString](#alcgetstring) with the device property set to `NULL`, and
 the enum property set to `ALC_DEVICE_SPECIFIER` to get the list of available
 devices.  To get the default device name, pass in `NULL` and
 `ALC_DEFAULT_DEVICE_SPECIFIER`.
@@ -108,8 +95,8 @@ values are `ALC_CAPTURE_DEVICE_SPECIFIER` and
 
 The programmer can find out more about the capabilities of each device by
 querying to see which extensions it supports using
-[alcIsExtensionPresent](#alcIsExtensionPresent) and
-[alIsExtensionPresent](#alIsExtensionPresent).
+[alcIsExtensionPresent](#alcisextensionpresent) and
+[alIsExtensionPresent](#alIsextensionpresent).
 
 ### Initializing/Exiting
 As described above, the first step to initializing OpenAL is to open a device.
@@ -117,27 +104,27 @@ Once that is successfully done, then a context is opened on that device.  Now
 the fundamental OpenAL objects can be managed – the listener, various sources,
 and various buffers.
 
-To generate a set of buffers for use, use [alGetError](#alGetError) to reset the
-error state, call [alGenBuffers](#alGenBuffers) to generate the number of
-buffers desired, and then use [alGetError](#alGetError) again to detect if an
+To generate a set of buffers for use, use [alGetError](#algeterror) to reset the
+error state, call [alGenBuffers](#algenbuffers) to generate the number of
+buffers desired, and then use [alGetError](#algeterror) again to detect if an
 error was generated.
 
-Fill the buffers with PCM data using [alBufferData](#alBufferData).
+Fill the buffers with PCM data using [alBufferData](#albufferdata).
 
-To generate a set of sources for use, use [alGetError](#alGetError) to reset the
-error state, call [alGenSources](#alGenSources) to generate the number of
-sources desired, and then use [alGetError](#alGetError) again to detect if an
+To generate a set of sources for use, use [alGetError](#algeterror) to reset the
+error state, call [alGenSources](#algensources) to generate the number of
+sources desired, and then use [alGetError](#algeterror) again to detect if an
 error was generated.
 
-Buffers are attached to sources using [alSourcei](#alSourcei).
+Buffers are attached to sources using [alSourcei](#alsourcei).
 
 Once a buffer has been attached to a source, the source can play the buffer
-using [alSourcePlay](#alSourcePlay).
+using [alSourcePlay](#alsourceplay).
 
 Source and Listener properties can be updated dynamically using property set and
-get calls such as [alGetListenerfv](#alGetListenerfv),
-[alListener3f](#alListener3f), [alSourcei](#alSourcei), and
-[alGetSource3f](#alGetSource3f).
+get calls such as [alGetListenerfv](#algetlistenerfv),
+[alListener3f](#allistener3f), [alSourcei](#alsourcei), and
+[alGetSource3f](#algetsource3f).
 
 Example:
 
@@ -258,7 +245,7 @@ if ((error = alGetError()) != AL_NO_ERROR)
 ```
 
 ### Buffer Properties
-Each buffer generated by [alGenBuffers](#alGenBuffers) has properties which can
+Each buffer generated by [alGenBuffers](#algenbuffers) has properties which can
 be retrieved.  The `alGetBuffer[f, i]` functions can be used to retrieve the
 following buffer properties:
 
@@ -278,7 +265,7 @@ alBufferi(g_Buffers[0], AL_FREQUENCY, iFreq);
 ```
 
 ### Source Properties
-Each source generated by [alGenSources](#alGenSources) has properties which can
+Each source generated by [alGenSources](#algensources) has properties which can
 be set or retrieved.  The `alSource[f, 3f, fv, i]` and
 `alGetSource[f, 3f, fv, i]` families of functions can be used to set or retrieve
 the following source properties:
@@ -343,17 +330,17 @@ if ((error = alGetError()) != AL_NO_ERROR)
 ### Queuing Buffers on a Source
 To continuously stream audio from a source without interruption, buffer queuing
 is required.  To use buffer queuing, the buffers and sources are generated in
-the normal way, but [alSourcei](#alSourcei) is not used to attach the buffers to
+the normal way, but [alSourcei](#alsourcei) is not used to attach the buffers to
 the source.  Instead, the functions
-[alSourceQueueBuffers](#alSourceQueueBuffers) and
-[alSourceUnqueueBuffers](#alSourceUnqueueBuffers) are used.  The program can
+[alSourceQueueBuffers](#alsourcequeuebuffers) and
+[alSourceUnqueueBuffers](#alsourceunqueuebuffers) are used.  The program can
 attach a buffer or a set of buffers to a source using
-[alSourceQueueBuffers](#alSourceQueueBuffers), and then call
-[alSourcePlay](#alSourcePlay) on that source.  While the source is playing,
-[alSourceUnqueueBuffers](#alSourceUnqueueBuffers) can be called to remove
+[alSourceQueueBuffers](#alsourcequeuebuffers), and then call
+[alSourcePlay](#alsourceplay) on that source.  While the source is playing,
+[alSourceUnqueueBuffers](#alsourceunqueuebuffers) can be called to remove
 buffers which have already played.  Those buffers can then be filled with new
 data or discarded.  New or refilled buffers can then be attached to the playing
-source using [alSourceQueueBuffers](#alSourceQueueBuffers).  As long as there is
+source using [alSourceQueueBuffers](#alsourcequeuebuffers).  As long as there is
 always a new buffer to play in the queue, the source will continue to play.
 
 Although some 1.0 implementations of OpenAL may not enforce the following
@@ -361,15 +348,15 @@ restrictions on queuing, it is recommended to observe the following additional
 rules, which do universally apply to 1.1 implementations:
 
 1)  A source that will be used for streaming should not have its first buffer
-attached using [alSourcei](#alSourcei) – always use
-[alSourceQueueBuffers](#alSourceQueueBuffers) to attach buffers to streaming
+attached using [alSourcei](#alsourcei) – always use
+[alSourceQueueBuffers](#alsourcequeuebuffers) to attach buffers to streaming
 sources.  Any source can have all buffers detached from it using
 `alSourcei(..., AL_BUFFER, 0)`, and can then be used for either streaming or
 non-streaming buffers depending on how data is then attached to the source (with
-[alSourcei](#alSourcei) or with [alSourceQueueBuffers](#alSourceQueueBuffers)).
+[alSourcei](#alsourcei) or with [alSourceQueueBuffers](#alsourcequeuebuffers)).
 
 2)  All buffers attached to a source using
-[alSourceQueueBuffers](#alSourceQueueBuffers) should have the same audio format.
+[alSourceQueueBuffers](#alsourcequeuebuffers) should have the same audio format.
 
 ### Doppler Shift
 The Doppler effect depends on the velocities of source and listener relative to
@@ -440,11 +427,11 @@ achieve that result.
 
 ### Error Handling
 The error state of OpenAL can be retrieved at any time using
-[alGetError](#alGetError).  [alGetError](#alGetError) clears the error state of
+[alGetError](#algeterror).  [alGetError](#algeterror) clears the error state of
 OpenAL when it is called, so it is common for an OpenAL application to call
-[alGetError](#alGetError) at the beginning of a critical operation to clear the
+[alGetError](#algeterror) at the beginning of a critical operation to clear the
 error state, perform the critical operation, and then use
-[alGetError](#alGetError) again to test whether or not an error occurred.
+[alGetError](#algeterror) again to test whether or not an error occurred.
 
 Error Codes:
 
@@ -476,8 +463,8 @@ OpenAL has an extension mechanism that can be used by OpenAL vendors to add new
 features to the API.  Creative Labs have added a number of extensions including
 EAX, X-RAM, Multi Channel Buffer playback, and most recently an Effect Extension
 (EFX).  To determine if an extension is available the application can use either
-[alIsExtensionPresent](#alIsExtensionPresent) or
-[alcIsExtensionPresent](#alcIsExtensionPresent) depending on the type of
+[alIsExtensionPresent](#alisextensionpresent) or
+[alcIsExtensionPresent](#alcisextensionpresent) depending on the type of
 extension.  The Appendices contain more details about some of Creative’s
 extensions to OpenAL.
 
@@ -493,27 +480,31 @@ extensions to OpenAL.
 | AL_DATA      | `i`, `iv` | Original location where data was copied from generally useless, as was probably freed after buffer creation |
 
 ### Functions
-* [alGenBuffers](#alGenBuffers)
-* [alDeleteBuffers](#alDeleteBuffers)
-* [alIsBuffer](#alIsBuffer)
-* [alBufferData](#alBufferData)
-* [alBufferf](#alBufferf)
-* [alBuffer3f](#alBuffer3f)
-* [alBufferfv](#alBufferfv)
-* [alBufferi](#alBufferi)
-* [alBuffer3i](#alBuffer3i)
-* [alBufferiv](#alBufferiv)
-* [alGetBufferf](#alGetBufferf)
-* [alGetBuffer3f](#alGetBuffer3f)
+* [alGenBuffers](#algenbuffers)
+* [alDeleteBuffers](#aldeletebuffers)
+* [alIsBuffer](#alisbuffer)
+* [alBufferData](#albufferdata)
+* [alBufferf](#albufferf)
+* [alBuffer3f](#albuffer3f)
+* [alBufferfv](#albufferfv)
+* [alBufferi](#albufferi)
+* [alBuffer3i](#albuffer3i)
+* [alBufferiv](#albufferiv)
+* [alGetBufferf](#algetbufferf)
+* [alGetBuffer3f](#algetbuffer3f)
+* [alGetBufferfv](#algetbufferfv)
+* [alGetBufferi](#algetbufferi)
+* [alGetBuffer3i](#algetbuffer3i)
+* [alGetBufferiv](#algetbufferiv)
 
 #### alGenBuffers
 ##### Description
 This function generates one or more buffers, which contain audio data (see
-[alBufferData](#alBufferData)).  References to buffers are `ALuint` values,
+[alBufferData](#albufferdata)).  References to buffers are `ALuint` values,
 which are used wherever a buffer reference is needed (in calls such as
-[alDeleteBuffers](#alDeleteBuffers), [alSourcei](#alSourcei),
-[alSourceQueueBuffers](#alSourceQueueBuffers), and
-[alSourceUnqueueBuffers](#alSourceUnqueueBuffers)).
+[alDeleteBuffers](#aldeletebuffers), [alSourcei](#alsourcei),
+[alSourceQueueBuffers](#alsourcequeuebuffers), and
+[alSourceUnqueueBuffers](#alsourceunqueuebuffers)).
 
 ```cpp
 void alGenBuffers(
@@ -538,18 +529,18 @@ OpenAL 1.0 or higher
 
 ##### Remarks
 If the requested number of buffers cannot be created, an error will be generated
-which can be detected with [alGetError](#algetError).  If an error occurs, no
-buffers will be generated.  If `n` equals zero, [alGenBuffers](#alGenBuffers)
+which can be detected with [alGetError](#algeterror).  If an error occurs, no
+buffers will be generated.  If `n` equals zero, [alGenBuffers](#algenbuffers)
 does nothing and does not return an error.
 
 ##### See Also
-[alDeleteBuffers](#alDeleteBuffers), [alIsBuffer](#alIsBuffer)
+[alDeleteBuffers](#aldeletebuffers), [alIsBuffer](#alisbuffer)
 
 #### alDeleteBuffers
 ##### Description
 This function deletes one or more buffers, freeing the resources used by the
 buffer.  Buffers which are attached to a source can not be deleted.  See
-[alSourcei](#alSourcei) and [alSourceUnqueueBuffers](#alSourceUnqueueBuffers)
+[alSourcei](#alsourcei) and [alSourceUnqueueBuffers](#alsourceunqueuebuffers)
 for information on how to detach a buffer from a source.
 
 ```cpp
@@ -576,7 +567,7 @@ OpenAL 1.0 or higher
 
 ##### Remarks
 If the requested number of buffers cannot be deleted, an error will be generated
-which can be detected with [alGetError](#alGetError).  If an error occurs, no
+which can be detected with [alGetError](#algeterror).  If an error occurs, no
 buffers will be deleted.  If `n` equals zero,
 [alDeleteBuffers](#alDeleteBuffers) does nothing and will not return an error.
 
@@ -1096,3 +1087,871 @@ None
 [alBufferi](#alBufferi), [alBuffer3i](#alBuffer3i),
 [alBufferiv](#alBufferiv), [alGetBufferi](#alGetBufferi),
 [alGetBuffer3i](#alGetBuffer3i)
+
+## Source Functions
+### Properties
+| Property              | Data Type              | Description |
+| --------------------- | ---------------------- | ----------- |
+| AL_PITCH              | `f`, `fv`              | Pitch multiplier. Always positive |
+| AL_GAIN               | `f`, `fv`              | Source gain. Value should be positive |
+| AL_MAX_DISTANCE       | `f`, `fv`, `i`, `iv`   | Used with the Inverse Clamped Distance Model to set the distance where there will no longer be any attenuation of the source |
+| AL_ROLLOFF_FACTOR     | `f`, `fv`, `i`, `iv`   | The rolloff rate for the source. Default is 1.0 |
+| AL_REFERENCE_DISTANCE | `f`, `fv`, `i`, `iv`   | The distance under which the volume for the source would normally drop by half (before being influenced by rolloff factor or `AL_MAX_DISTANCE`) |
+| AL_MIN_GAIN           | `f`, `fv`              | The minimum gain for this source |
+| AL_MAX_GAIN           | `f`, `fv`              | The maximum gain for this source |
+| AL_CONE_OUTER_GAIN    | `f`, `fv`              | The gain when outside the oriented cone |
+| AL_CONE_INNER_ANGLE   | `f`, `fv`, `i`, `iv`   | The gain when inside the oriented cone |
+| AL_CONE_OUTER_ANGLE   | `f`, `fv`, `i`, `iv`   | Outer angle of the sound cone, in degrees. Default is 360 |
+| AL_POSITION           | `fv`, `3f`             | X, Y, Z position |
+| AL_VELOCITY           | `fv`, `3f`             | Velocity vector |
+| AL_DIRECTION          | `fv`, `3f`, `iv`, `3i` | Direction vector |
+| AL_SOURCE_RELATIVE    | `i`, `iv`              | Determines if the positions are relative to the listener. Default is `AL_FALSE` |
+| AL_SOURCE_TYPE        | `i`, `iv`              | The source type: `AL_UNDETERMINED`, `AL_STATIC` or `AL_STREAMING` |
+| AL_LOOPING            | `i`, `iv`              | Turns looping on (`AL_TRUE`) or off (`AL_FALSE`) |
+| AL_BUFFER             | `i`, `iv`              | The ID of the attached buffer |
+| AL_SOURCE_STATE       | `i`, `iv`              | The state of the source: `AL_STOPPED`, `AL_PLAYING`, ... |
+| AL_BUFFERS_QUEUED     | `i`, `iv`              | The number of buffers queued on this source |
+| AL_BUFFERS_PROCESSED  | `i`, `iv`              | The number of buffers in the queue that have been processed |
+| AL_SEC_OFFSET         | `f`, `fv`, `i`, `iv`   | The playback position, expressed in seconds |
+| AL_SAMPLE_OFFSET      | `f`, `fv`, `i`, `iv`   | The playback position, expressed in samples |
+| AL_BYTE_OFFSET        | `f`, `fv`, `i`, `iv`   | The playback position, expressed in bytes |
+
+### Functions
+* [alGenSources](#algensources)
+* [alDeleteSources](#aldeletesources)
+* [alIsSource](#alissource)
+* [alSourcef](#alsourcef)
+* [alSource3f](#alsource3f)
+* [alSourcefv](#alsourcefv)
+* [alSourcei](#alsourcei)
+* [alSource3i](#alsource3i)
+* [alSourceiv](#alsourceiv)
+* [alGetSourcef](#algetsourcef)
+* [alGetSource3f](#algetsource3f)
+* [alGetSourcefv](#algetsourcefv)
+* [alGetSourcei](#algetsourcei)
+* [alGetSource3i](#algetsource3i)
+* [alGetSourceiv](#algetsourceiv)
+* [alSourcePlay](#alsourceplay)
+* [alSourcePlayv](#alsourceplayv)
+* [alSourcePause](#alsourcepause)
+* [alSourcePausev](#alsourcepausev)
+* [alSourceStop](#alsourcestop)
+* [alSourceStopv](#alsourcestopv)
+* [alSourceRewind](#alsourcerewind)
+* [alSourceRewindv](#alsourcerewindv)
+* [alSourceQueueBuffers](#alsourcequeuebuffers)
+* [alSourceUnqueueBuffers](#alsourceunqueuebuffers)
+
+#### alGenSources
+##### Description
+This function generates one or more sources.   References to sources are
+`ALuint` values, which are used wherever a source reference is needed (in calls
+such as [alDeleteSources](#aldeletesources) and [alSourcei](#alsourcei)).
+
+```cpp
+void alGenSources(
+    ALsizei n,
+    ALuint *sources
+);
+```
+
+##### Parameters
+* n - The number of sources to be generated
+* sources - Pointer to an array of `ALuint` vlaues which will store the names of
+            the new sources
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_OUT_OF_MEMORY     | There is not enough memory to generate all the requested sources. |
+| AL_INVALID_VALUE     | There are not enough non-memory resources to create all the requested sources, or the array pointer is not valid. |
+| AL_INVALID_OPERATION | There is no context to create sources in. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+If the requested number of sources cannot be created, an error will be generated
+which can be detected with [alGetError](#algeterror).  If an error occurs, no
+sources will be generated.  If `n` equals zero, [alGenSources](#algensources)
+does nothing and does not return an error.
+
+##### See Also
+[alDeleteSources](#aldeletesources), [alIsSource](#alissource)
+
+#### alDeleteSources
+##### Description
+This function deletes one or more sources.
+
+```cpp
+void alDeleteSources(
+    ALsizei n,
+    ALuint *sources
+);
+```
+
+##### Parameters
+* n - The number of sources to be deleted
+* sources - Pointer to an array of source names identifying the sources to be
+            deleted
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_NAME      | At least one specified source is not valid, or an attempt is being made to delete more sources than exist. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+If the requested number of sources cannot be deleted, an error will be generated
+which can be detected with [alGetError](#algeterror).  If an error occurs, no
+sources will be deleted.  If `n` equals zero,
+[alDeleteSources](#aldeletesources) does nothing and will not return an error.
+
+A playing source can be deleted – the source will be stopped and then deleted.
+
+##### See Also
+[alGenSources](#algensources), [alIsSource](#alissource)
+
+#### alIsSource
+##### Description
+This function tests if a source name is valid, returning `AL_TRUE` if valid and
+`AL_FALSE` if not.
+
+```cpp
+boolean alIsSource(
+    ALuint source
+);
+```
+
+##### Parameters
+* source - A source name to be tested for validity
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+None
+
+##### See Also
+[alGenSources](#algensources), [alDeleteSources](#aldeletesources)
+
+#### alSourcei
+##### Description
+This function sets an integer property of a source.
+
+```cpp
+void alSourcef(
+    ALuint source,
+    ALenum param,
+    ALfloat value
+);
+```
+
+##### Parameters
+* source - Source name whose attribute is being set
+* param - The name of the attribute to set:
+    + `AL_PITCH`
+    + `AL_GAIN`
+    + `AL_MIN_GAIN`
+    + `AL_MAX_GAIN`
+    + `AL_MAX_DISTANCE`
+    + `AL_ROLLOFF_FACTOR`
+    + `AL_CONE_OUTER_GAIN`
+    + `AL_CONE_INNER_ANGLE`
+    + `AL_CONE_OUTER_ANGLE`
+    + `AL_REFERENCE_DISTANCE`
+* value - The value to set the attribute to
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value given is out of range. |
+| AL_INVALID_ENUM      | The specified parameter is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+None
+
+##### See Also
+[alSource3f](#alsource3f), [alSourcefv](#alSourcefv),
+[alGetSourcef](#algetsourcef), [alGetSource3f](#algetsource3f),
+[alGetSourcefv](#algetsourcefv)
+
+#### alSource3f
+##### Description
+This function sets a source property requiring three floating point values.
+
+```cpp
+void alSource3f(
+    ALuint source,
+    ALenum param,
+    ALfloat v1,
+	ALfloat v2,
+	ALfloat v3
+);
+```
+
+##### Parameters
+* source - Source name whose attribute is being set
+* param - The name of the attribute to set:
+    + `AL_POSITION`
+    + `AL_VELOCITY`
+    + `AL_DIRECTION`
+* v1, v2, v3 - The three `ALfloat` values to set the attribute to
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value given is out of range. |
+| AL_INVALID_ENUM      | The specified parameter is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+This function is an alternative to [alSourcefv](3alsourcefv).
+
+##### See Also
+[alSourcef](#alsourcef), [alSourcefv](#alSourcefv),
+[alGetSourcef](#algetsourcef), [alGetSource3f](#algetsource3f),
+[alGetSourcefv](#algetsourcefv)
+
+#### alSourcefv
+##### Description
+This function sets a floating point-vector property of a source.
+
+```cpp
+void alSourcefv(
+    ALuint source,
+    ALenum param,
+    ALfloat* values
+);
+```
+
+##### Parameters
+* source - Source name whose attribute is being set
+* param - The name of the attribute to set:
+    + `AL_POSITION`
+    + `AL_VELOCITY`
+    + `AL_DIRECTION`
+* values - A pointer to the vector to set the attribute to
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value given is out of range. |
+| AL_INVALID_ENUM      | The specified parameter is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+This function is an alternative to [alSource3f](#alsource3f).
+
+##### See Also
+[alSourcef](#alsourcef), [alSource3f](#alSource3f),
+[alGetSourcef](#algetsourcef), [alGetSource3f](#algetsource3f),
+[alGetSourcefv](#algetsourcefv)
+
+#### alSourcei
+##### Description
+This function sets an integer property of a source.
+
+```cpp
+void alSourcei(
+    ALuint source,
+    ALenum param,
+    ALint value
+);
+```
+
+##### Parameters
+* source - Source name whose attribute is being set
+* param - The name of the attribute to set:
+    + `AL_SOURCE_RELATIVE`
+    + `AL_CONE_INNER_ANGLE`
+    + `AL_CONE_OUTER_ANGLE`
+    + `AL_LOOPING`
+    + `AL_BUFFER`
+    + `AL_SOURCE_STATE`
+* value - The value to set the attribute to
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value given is out of range. |
+| AL_INVALID_ENUM      | The specified parameter is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+The buffer name zero is reserved as a “NULL Buffer" and is accepted by
+`alSourcei(…, AL_BUFFER, …)` as a valid buffer of zero length.  The `NULL`
+Buffer is extremely useful for detaching buffers from a source which were
+attached using this call or with [alSourceQueueBuffers](#alsourcequeuebuffers).
+
+##### See Also
+[alSource3i](#alsource3i), [alSourceiv](#alSourceiv),
+[alGetSourcei](#algetsourcei), [alGetSource3i](#algetsource3i),
+[alGetSourceiv](#algetsourceiv)
+
+#### alSource3i
+##### Description
+This function sets a source property requiring three integer values.
+
+```cpp
+void alSource3i(
+    ALuint source,
+    ALenum param,
+    ALint v1,
+	ALint v2,
+	ALint v3
+);
+```
+
+##### Parameters
+* source - Source name whose attribute is being set
+* param - The name of the attribute to set:
+    + `AL_POSITION`
+    + `AL_VELOCITY`
+    + `AL_DIRECTION`
+* v1, v2, v3 - The three `ALint` values to set the attribute to
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value given is out of range. |
+| AL_INVALID_ENUM      | The specified parameter is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.1 or higher
+
+##### Remarks
+None
+
+##### See Also
+[alSourcei](#alsourcei), [alSourceiv](#alSourceiv),
+[alGetSourcei](#algetsourcei), [alGetSource3i](#algetsource3i),
+[alGetSourceiv](#algetsourceiv)
+
+#### alSourceiv
+##### Description
+This function sets an integer-vector property of a source.
+
+```cpp
+void alSourceiv(
+    ALuint source,
+    ALenum param,
+    ALint* values
+);
+```
+
+##### Parameters
+* source - Source name whose attribute is being set
+* param - The name of the attribute to set:
+    + `AL_POSITION`
+    + `AL_VELOCITY`
+    + `AL_DIRECTION`
+* values - A pointer to the vector to set the attribute to
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value given is out of range. |
+| AL_INVALID_ENUM      | The specified parameter is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.1 or higher
+
+##### Remarks
+None
+
+##### See Also
+[alSourcei](#alsourcei), [alSource3i](#alSource3i),
+[alGetSourcei](#algetsourcei), [alGetSource3i](#algetsource3i),
+[alGetSourceiv](#algetsourceiv)
+
+#### alGetSourcei
+##### Description
+This function sets an integer property of a source.
+
+```cpp
+void alGetSourcei(
+    ALuint source,
+    ALenum param,
+    ALint* value
+);
+```
+
+##### Parameters
+* source - Source name whose attribute is being retrieved
+* param - The name of the attribute to retrieve:
+    + `AL_SOURCE_RELATIVE`
+    + `AL_BUFFER`
+    + `AL_SOURCE_STATE`
+    + `AL_BUFFERS_QUEUED`
+    + `AL_BUFFERS_PROCESSED`
+* values - A pointer to the integer value being retrieved
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value pointer given is not valid. |
+| AL_INVALID_ENUM      | The specified parameter is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+None
+
+##### See Also
+[alSourcei](#alsourcei), [alSource3i](#alSource3i),
+[alSourceiv](#algetsourceiv), [alGetSource3i](#algetsource3i),
+[alGetSourceiv](#algetsourceiv)
+
+#### alGetSource3i
+##### Description
+This function retrieves three integer values representing a property of a source.
+
+```cpp
+void alGetSource3i(
+    ALuint source,
+    ALenum param,
+    ALint* v1,
+	ALint* v2,
+	ALint* v3
+);
+```
+
+##### Parameters
+* source - Source name whose attribute is being retrieved
+* param - The name of the attribute to retrieve:
+    + `AL_POSITION`
+    + `AL_VELOCITY`
+    + `AL_DIRECTION`
+* values - Pointer to the values to retrieve
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value pointer given is not valid. |
+| AL_INVALID_ENUM      | The specified parameter is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.1 or higher
+
+##### Remarks
+None
+
+##### See Also
+[alSourcei](#alsourcei), [alSource3i](#alSource3i),
+[alSourceiv](#algetsourceiv), [alGetSourcei](#algetsourcei),
+[alGetSourceiv](#algetsourceiv)
+
+#### alGetSourceiv
+##### Description
+This function retrieves an integer property of a source.
+
+```cpp
+void alGetSourceiv(
+    ALuint source,
+    ALenum param,
+    ALint* values
+);
+```
+
+##### Parameters
+* source - Source name whose attribute is being retrieved
+* param - The name of the attribute to retrieve:
+    + `AL_POSITION`
+    + `AL_VELOCITY`
+    + `AL_DIRECTION`
+* values - Pointer to the vector to retrieve
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value pointer given is not valid. |
+| AL_INVALID_ENUM      | The specified parameter is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+None
+
+##### See Also
+[alSourcei](#alsourcei), [alSource3i](#alSource3i),
+[alSourceiv](#algetsourceiv), [alGetSourcei](#algetsourcei),
+[alGetSource3i](#algetsource3i)
+
+#### alSourcePlay
+##### Description
+This function plays a source.
+
+```cpp
+void alSourcePlay(
+    ALuint source
+);
+```
+
+##### Parameters
+* source - The name of the source to be played
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+The playing source will have its state changed to `AL_PLAYING`. When called on a
+source which is already playing, the source will restart at the beginning. When
+the attached buffer(s) are done playing, the source will progress to the
+`AL_STOPPED` state.
+
+##### See Also
+[alSourcePlayv](#alsourceplayv), [alSourcePause](#alsourcepause),
+[alSourcePausev](#alsourcepausev), [alSourceRewind](#alsourcerewind),
+[alSourceRewindv](#alsourcerewindv), [alSourceStop](#alsourcestop),
+[alsourcestopv](#alsourcestopv)
+
+#### alSourcePlayv
+##### Description
+This function plays a set of sources.
+
+```cpp
+void alSourcePlayv(
+	ALsizei n,
+    ALuint *sources
+);
+```
+
+##### Parameters
+* n - The number of sources to be played
+* source - A pointer to an array of sources to be played
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value pointer given is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+The playing sources will have their state changed to `AL_PLAYING`. When called
+on a source which is already playing, the source will restart at the beginning.
+When the attached buffer(s) are done playing, the source will progress to the
+`AL_STOPPED` state.
+
+##### See Also
+[alSourcePlay](#alsourceplay), [alSourcePause](#alsourcepause),
+[alSourcePausev](#alsourcepausev), [alSourceRewind](#alsourcerewind),
+[alSourceRewindv](#alsourcerewindv), [alSourceStop](#alsourcestop),
+[alsourcestopv](#alsourcestopv)
+
+#### alSourcePause
+##### Description
+This function pauses a source.
+
+```cpp
+void alSourcePause(
+    ALuint source
+);
+```
+
+##### Parameters
+* source - The name of the source to be paused
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+The paused source will have its state changed to `AL_PAUSED`.
+
+##### See Also
+[alSourcePlay](#alsourceplay), [alSourcePlayv](#alsourceplayv),
+[alSourcePausev](#alsourcepausev), [alSourceRewind](#alsourcerewind),
+[alSourceRewindv](#alsourcerewindv), [alSourceStop](#alsourcestop),
+[alsourcestopv](#alsourcestopv)
+
+#### alSourcePausev
+##### Description
+This function pauses a set of sources.
+
+```cpp
+void alSourcePausev(
+	ALsizei n,
+    ALuint *sources
+);
+```
+
+##### Parameters
+* n - The number of sources to be paused
+* source - A pointer to an array of sources to be paused
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value pointer given is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+The paused sources will have their state changed to `AL_PAUSED`.
+
+##### See Also
+[alSourcePlay](#alsourceplay), [alSourcePlayv](#alsourceplayv),
+[alSourcePause](#alsourcepause), [alSourceRewind](#alsourcerewind),
+[alSourceRewindv](#alsourcerewindv), [alSourceStop](#alsourcestop),
+[alsourcestopv](#alsourcestopv)
+
+#### alSourceStop
+##### Description
+This function stops a source.
+
+```cpp
+void alSourceStop(
+    ALuint source
+);
+```
+
+##### Parameters
+* source - The name of the source to be stopped
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+The paused source will have its state changed to `AL_STOPPED`.
+
+##### See Also
+[alSourcePlay](#alsourceplay), [alSourcePlayv](#alsourceplayv),
+[alSourcePause](#alsourcepause), [alSourcePausev](#alsourcepausev),
+[alSourceRewind](#alsourcerewind), [alSourceRewindv](#alsourcerewindv),
+[alsourcestopv](#alsourcestopv)
+
+#### alSourceStopv
+##### Description
+This function stops a set of sources.
+
+```cpp
+void alSourceStopv(
+	ALsizei n,
+    ALuint *sources
+);
+```
+
+##### Parameters
+* n - The number of sources to stop
+* source - A pointer to an array of sources to be stopped
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value pointer given is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+The paused sources will have their state changed to `AL_STOPPED`.
+
+##### See Also
+[alSourcePlay](#alsourceplay), [alSourcePlayv](#alsourceplayv),
+[alSourcePause](#alsourcepause), [alSourceRewind](#alsourcerewind),
+[alSourceRewindv](#alsourcerewindv), [alSourceStop](#alsourcestop),
+[alsourcestop](#alsourcestop)
+
+#### alSourceRewind
+##### Description
+This function stops the source and sets its state to `AL_INITIAL`.
+
+```cpp
+void alSourceRewind(
+    ALuint source
+);
+```
+
+##### Parameters
+* source - The name of the source to be rewound
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+None
+
+##### See Also
+[alSourcePlay](#alsourceplay), [alSourcePlayv](#alsourceplayv),
+[alSourcePause](#alsourcepause), [alSourcePausev](#alsourcepausev),
+[alSourceRewindv](#alsourcerewindv), [alsourcestop](#alsourcestop),
+[alsourcestopv](#alsourcestopv)
+
+#### alSourceRewindv
+##### Description
+his function stops a set of sources and sets all their states to `AL_INITIAL`.
+
+```cpp
+void alSourceRewindv(
+	ALsizei n,
+    ALuint *sources
+);
+```
+
+##### Parameters
+* n - The number of sources to be rewound
+* source - A pointer to an array of sources to be rewound
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | The value pointer given is not valid. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+None
+
+##### See Also
+[alSourcePlay](#alsourceplay), [alSourcePlayv](#alsourceplayv),
+[alSourcePause](#alsourcepause), [alSourcePausev](#alsourcepausev),
+[alSourceRewind](#alsourcerewind), [alSourceStop](#alsourcestop),
+[alsourcestop](#alsourcestop)
+
+#### alSourceQueueBuffers
+##### Description
+This function queues a set of buffers on a source.  All buffers attached to a
+source will be played in sequence, and the number of processed buffers can be
+detected using an [alSourcei](#alsourcei) call to retrieve
+`AL_BUFFERS_PROCESSED`.
+
+```cpp
+void alSourceQueueBuffers(
+    ALuint source,
+	ALsizei n,
+	ALuint* buffers
+);
+```
+
+##### Parameters
+* source - The name of the source to queue buffers onto
+* n - The number of buffers to be queued
+* buffers - A pointer to an array of buffer names to be queued
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_NAME      | At least one specified buffer name is not valid, or the specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context, an attempt was made to add a new buffer which is not the same format as the buffers already in the queue, or the source already has a static buffer attached. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+When first created, a source will be of type `AL_UNDETERMINED`.  A successful
+[alSourceQueueBuffers](#alsourcequeuebuffers) call will change the source type
+to `AL_STREAMING`.
+
+##### See Also
+[alSourceUnqueueBuffers](#alsourceunqueuebuffers)
+
+#### alSourceUnqueueBuffers
+##### Description
+This function unqueues a set of buffers attached to a source.  The number of
+processed buffers can be detected using an [alSourcei](#alsourcei) call to
+retrieve `AL_BUFFERS_PROCESSED`, which is the maximum number of buffers that can
+be unqueued using this call.
+
+```cpp
+void alSourceUnqueueBuffers(
+    ALuint source,
+	ALsizei n,
+	ALuint* buffers
+);
+```
+
+##### Parameters
+* source - The name of the source to unqueue buffers from
+* n - The number of buffers to be unqueued
+* buffers - A pointer to an array of buffer names that were removed
+
+##### Possible Error States
+| State                | Description |
+| -------------------- | ----------- |
+| AL_INVALID_VALUE     | At least one buffer can not be unqueued because it has not been processed yet. |
+| AL_INVALID_NAME      | The specified source name is not valid. |
+| AL_INVALID_OPERATION | There is no current context. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+The unqueue operation will only take place if all n buffers can be removed from
+the queue.
+
+##### See Also
+[alSourceQueueBuffers](#alsourcequeuebuffers)
