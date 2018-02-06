@@ -39,6 +39,12 @@
 * [Context Error Functions](#context-error-functions)
   + [Error Codes](#error-codes-1)
   + [Functions](#functions-7)
+* [Context Device Functions](#context-device-functions)
+  + [Functions](#functions-8)
+* [Context Extension Functions](#context-extension-functions)
+  + [Functions](#functions-9)
+* [Context State Functions](#context-state-functions)
+  + [Functions](#functions-10)
 
 ## About this Document
 ### Introduction
@@ -3388,3 +3394,249 @@ OpenAL 1.0 or higher
 
 ##### Remarks
 None
+
+## Context Device Functions
+### Functions
+* [alcOpenDevice](#alcopendevice)
+* [alcCloseDevice](#alcclosedevice)
+
+#### alcOpenDevice
+##### Description
+This function opens a device by name.
+
+```cpp
+ALCdevice* alcOpenDevice(
+    const ALCchar* devicename
+);
+```
+
+##### Parameters
+* devicename - A null-terminated string describing a device
+
+##### Possible Error States
+The return value will be `NULL` if there is an error.
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+Returns a pointer to the opened device.  Will return `NULL` if a device can not be opened.
+
+##### See Also
+[alcCloseDevice](#alcclosedevice)
+
+#### alcCloseDevice
+##### Description
+This function closes an opened device.
+
+```cpp
+ALCboolean alcCloseDevice(
+    ALCdevice* device
+);
+```
+
+##### Parameters
+* device - A pointer to an opened device
+
+##### Possible Error States
+| State              | Description |
+| ------------------ | ----------- |
+| ALC_INVALID_DEVICE | The specified device name doesn't exist. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+`ALC_TRUE` will be returned on success or `ALC_FALSE` on failure.  Closing a
+device will fail if the device contains any contexts or buffers.
+
+##### See Also
+[alcOpenDevice](#alcopendevice)
+
+## Context Extension Functions
+### Functions
+* [alcIsExtensionPresent](#alcisextensionpresent)
+* [alcGetProcAddress](#alcgetprocaddress)
+* [alcGetEnumValue](#alcgetenumvalue)
+
+#### alcIsExtensionPresent
+##### Description
+This function queries if a specified context extension is available.
+
+```cpp
+ALCboolean alcIsExtensionPresent(
+    ALCdevice *device,
+    const ALCchar *extName
+);
+```
+
+##### Parameters
+* device - A pointer to the device to be queried for an extension
+* extName - A null-terminated string describing the extension
+
+##### Possible Error States
+| State             | Description |
+| ----------------- | ----------- |
+| ALC_INVALID_VALUE | The string pointer is not valid. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+Returns `ALC_TRUE` if the extension is available, `ALC_FALSE` if the extension
+is not available.
+
+##### See Also
+[alcGetProcAddress](#alcgetprocaddress), [alcGetEnumValue](#alcgetenumvalue)
+
+#### alcGetProcAddress
+##### Description
+This function retrieves the address of a specified context extension function.
+
+```cpp
+void* alcGetProcAddress(
+    ALCdevice* device,
+    const ALCchar* funcName
+);
+```
+
+##### Parameters
+* device - A pointer to the device to be queried for the function
+* funcName - a null-terminated string describing the function
+
+##### Possible Error States
+| State             | Description |
+| ----------------- | ----------- |
+| ALC_INVALID_VALUE | The string pointer is not valid. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+Returns the address of the function, or `NULL` if it is not found.
+
+##### See Also
+[alcIsExtensionPresent](#alcisextensionpresent),
+[alcGetEnumValue](#alcgetenumvalue)
+
+#### alcGetEnumValue
+##### Description
+This function retrieves the enum value for a specified enumeration name.
+
+```cpp
+ALCenum alcGetEnumValue(
+    ALCdevice* device,
+    const ALCchar* enumName
+);
+```
+
+##### Parameters
+* device - A pointer to the device to be queried
+* enumName - A null terminated string describing the enum value
+
+##### Possible Error States
+| State             | Description |
+| ----------------- | ----------- |
+| ALC_INVALID_VALUE | The string pointer is not valid. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+Returns the enum value described by the enumName string.  This is most often
+used for querying an enum value for an ALC extension.
+
+##### See Also
+[alcIsExtensionPresent](#alcisextensionpresent),
+[alcGetProcAddress](#alcgetprocaddress)
+
+## Context State Functions
+### Functions
+* [alcGetString](#alcgetstring)
+* [alcGetIntegerv](#alcgetintegerv)
+
+#### alcGetString
+##### Description
+This function returns pointers to strings related to the context.
+
+```cpp
+const ALCchar * alcGetString(
+    ALCdevice *device,
+    ALenum param
+);
+```
+
+##### Parameters
+* device - A pointer to the device to be queried
+* param - An attribute to be retrieved:
+    + `ALC_DEFAULT_DEVICE_SPECIFIER`
+    + `ALC_CAPTURE_DEFAULT_DEVICE_SPECIFIER`
+    + `ALC_DEVICE_SPECIFIER`
+    + `ALC_CAPTURE_DEVICE_SPECIFIER`
+    + `ALC_EXTENSIONS`
+
+##### Possible Error States
+| State            | Description |
+| ---------------- | ----------- |
+| ALC_INVALID_ENUM | The specified parameter is not valid. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+`ALC_DEFAULT_DEVICE_SPECIFIER` will return the name of the default output
+device.
+
+`ALC_CAPTURE_DEFAULT_DEVICE_SPECIFIER` will return the name of the default
+capture device.
+
+`ALC_DEVICE_SPECIFIER` will return the name of the specified output device if a
+pointer is supplied, or will return a list of all available devices if a `NULL`
+device pointer is supplied.  A list is a pointer to a series of strings
+separated by `NULL` characters, with the list terminated by two `NULL`
+characters.  See Enumeration Extension for more details.
+
+`ALC_CAPTURE_DEVICE_SPECIFIER` will return the name of the specified capture
+device if a pointer is supplied, or will return a list of all available devices
+if a `NULL` device pointer is supplied.
+
+`ALC_EXTENSIONS` returns a list of available context extensions, with each
+extension separated by a space and the list terminated by a `NULL` character.
+
+#### alcGetIntegerv
+##### Description
+This function returns integers related to the context.
+
+```cpp
+void alcGetIntegerv(
+    ALCdevice* device,
+    ALCenum param,
+    ALCsizei size,
+    ALCint* data
+);
+```
+
+##### Parameters
+* device - A pointer to the device to be queried
+* param - An attribute to be retrieved:
+    + `ALC_MAJOR_VERSION`
+    + `ALC_MINOR_VERSION`
+    + `ALC_ATTRIBUTES_SIZE`
+    + `ALC_ALL_ATTRIBUTES`
+* size - The size of the destination buffer provided
+* data - A pointer to the data to be returned
+
+##### Possible Error States
+| State               | Description |
+| ------------------- | ----------- |
+| ALC_INVALID_VALUE   | The specified data pointer or size is not valid. |
+| ALC_INVALID_ENUM    | The specified parameter is not valid. |
+| ALC_INVALID_DEVICE  | The specified device is not valid. |
+| ALC_INVALID_CONTEXT | The specified context is not valid. |
+
+##### Version Requirements
+OpenAL 1.0 or higher
+
+##### Remarks
+The versions returned refer to the specification version that the implementation
+meets.
