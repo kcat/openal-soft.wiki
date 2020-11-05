@@ -1911,7 +1911,7 @@ None
 ##### Description
 This function queues a set of buffers on a source.  All buffers attached to a
 source will be played in sequence, and the number of processed buffers can be
-detected using an [alSourcei](#alsourcei) call to retrieve
+detected using an [alGetSourcei](#algetsourcei) call to retrieve
 `AL_BUFFERS_PROCESSED`.
 
 ```cpp
