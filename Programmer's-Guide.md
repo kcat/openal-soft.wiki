@@ -1269,9 +1269,9 @@ None
 ##### See Also
 [alGenSources](#algensources), [alDeleteSources](#aldeletesources)
 
-#### alSourcei
+#### alSourcef
 ##### Description
-This function sets an integer property of a source.
+This function sets a floating-point property of a source.
 
 ```cpp
 void alSourcef(
