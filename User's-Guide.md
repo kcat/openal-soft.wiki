@@ -11,7 +11,7 @@ If your tinkering does not work, you should make sure you are actually using ALS
   * The binary is available from http://openal-soft.org.
   * On a 32-bit system, move the 32-bit `oal_soft.dll` into `System32` and rename it to `OpenAL32.dll`.
   * On a 64-bit system, move the 64-bit `oal_soft.dll` into `System32` and rename it to `OpenAL32.dll`. Then move the 32-bit `oal_soft.dll` into `SysWow64` and rename it to `OpenAL32.dll`. Confusing, I know.
-* On macOS, `otool -L` should tell you. Unfortunately, `DYLD_LIBRARY_PATH` no longer works out of the box because of SIP.
+* On macOS, `otool -L` should tell you. Unfortunately, `DYLD_LIBRARY_PATH` no longer works out of the box because of SIP. `install_name_tool` may help if otool mentions an rpath.
 
 ### HRTF
 
