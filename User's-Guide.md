@@ -15,7 +15,7 @@ If your tinkering does not work, you should make sure you are actually using ALS
 
 ### HRTF
 
-HRTF should work out of the box on recent versions of ALSoft. Specifically, ALSoft tries to figure out if you are using a headphone and then turns on the HRTF. Not all backends support headphone detection and they can still be wrong. If that happens, make a `alsoftrc` section named after the device (use `openal-info`) and set `stereo-mode = headphones`.
+HRTF should work out of the box on recent versions of ALSoft. Specifically, ALSoft tries to figure out if you are using a headphone and then turns on the HRTF. Not all backends support headphone detection and they can still be wrong. If that happens, make a `alsoftrc` section named after the device (use `openal-info`; make sure the info program is using OpenAL!) and set `stereo-mode = headphones`.
 
 Sampling rate does not matter as long as it's higher than 32000. See [issue 784](https://github.com/kcat/openal-soft/issues/784) for lower rates.
 
