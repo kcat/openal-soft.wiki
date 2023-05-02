@@ -286,7 +286,7 @@ Example:
 
 ```cpp
 // Retrieve Buffer Frequency
-alBufferi(g_Buffers[0], AL_FREQUENCY, iFreq);
+alGetBufferi(g_Buffers[0], AL_FREQUENCY, &iFreq);
 ```
 
 ### Source Properties
@@ -311,12 +311,12 @@ the following source properties:
 | `AL_VELOCITY`           | `fv`, `3f`             | Velocity vector |
 | `AL_DIRECTION`          | `fv`, `3f`, `iv`, `3i` | Direction vector |
 | `AL_SOURCE_RELATIVE`    | `i`, `iv`              | Determines if the positions are relative to the listener. Default is `AL_FALSE` |
-| `AL_SOURCE_TYPE`        | `i`, `iv`              | The source type – `AL_UNDETERMINED`, `AL_STATIC`, or `AL_STREAMING` |
+| `AL_SOURCE_TYPE`*       | `i`, `iv`              | The source type – `AL_UNDETERMINED`, `AL_STATIC`, or `AL_STREAMING` |
 | `AL_LOOPING`            | `i`, `iv`              | Turns looping on (`AL_TRUE`) or off (`AL_FALSE`) |
 | `AL_BUFFER`             | `i`, `iv`              | The ID of the attached buffer |
-| `AL_SOURCE_STATE`       | `i`, `iv`              | The state of the source (`AL_STOPPED`, `AL_PLAYING`, …) |
+| `AL_SOURCE_STATE`*      | `i`, `iv`              | The state of the source (`AL_STOPPED`, `AL_PLAYING`, …) |
 | `AL_BUFFERS_QUEUED`*    | `i`, `iv`              | The number of buffers queued on this source |
-| `AL_BUFFERS_PROCESSED`  | `i`, `iv`              | The number of buffers in the queue that have been processed |
+| `AL_BUFFERS_PROCESSED`* | `i`, `iv`              | The number of buffers in the queue that have been processed |
 | `AL_SEC_OFFSET`         | `f`, `fv`, `i`, `iv`   | The playback position, expressed in seconds |
 | `AL_SAMPLE_OFFSET`      | `f`, `fv`, `i`, `iv`   | The playback position, expressed in samples |
 | `AL_BYTE_OFFSET`        | `f`, `fv`, `i`, `iv`   | The playback position, expressed in bytes |
