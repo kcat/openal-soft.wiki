@@ -280,7 +280,6 @@ following buffer properties:
 | `AL_BITS`      | `i`, `iv` | Bit depth of buffer |
 | `AL_CHANNELS`  | `i`, `iv` | Number of channels in buffer. > 1 is valid, but buffer won’t be positioned when played |
 | `AL_SIZE`      | `i`, `iv` | Size of buffer in bytes |
-| `AL_DATA`      | `i`, `iv` | Original location where data was copied from generally useless, as was probably freed after buffer creation |
 
 Example:
 
