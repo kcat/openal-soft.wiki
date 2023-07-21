@@ -408,15 +408,16 @@ Graphic representation of vls and vss:
 ![Doppler Graphic](images/figure-doppler-graphic.png "Doppler Graphic")
 
 3D Mathematical representation of vls and vss:
-![](https://latex.codecogs.com/gif.latex?\left&space;|&space;v&space;\right&space;|&space;=&space;$\sqrt{v.x&space;\times&space;v.x&space;&plus;&space;v.y&space;\times&space;v.y&space;&plus;&space;v.z&space;\times&space;v.z})
 
-![](https://latex.codecogs.com/gif.latex?v1&space;\bullet&space;v2&space;=&space;v1.x&space;\times&space;v2.x&space;&plus;&space;v1.y&space;\times&space;v2.y&space;&plus;&space;v1.z&space;\times&space;v2.z)
+$`\left | v \right | = \$\sqrt{v.x \times v.x + v.y \times v.y + v.z \times v.z}`$
 
-![](https://latex.codecogs.com/gif.latex?vls&space;=&space;\min(\frac{SL&space;\bullet&space;LV}{\left&space;|&space;SL&space;\right&space;|},&space;\frac{SS}{DF}))
+$v1 \bullet v2 = v1.x \times v2.x + v1.y \times v2.y + v1.z \times v2.z$
 
-![](https://latex.codecogs.com/gif.latex?vss&space;=&space;\min(\frac{SL&space;\bullet&space;SV}{\left&space;|&space;SL&space;\right&space;|},&space;\frac{SS}{DF}))
+$vls = \min{( \frac{SL \bullet LV}{\left | SL \right |}, \frac{SS}{DF} )}$
 
-![](https://latex.codecogs.com/gif.latex?{f}'&space;=&space;f&space;\times&space;\frac{SS&space;-&space;DF&space;\times&space;vls}{SS&space;-&space;DF&space;\times&space;vss})
+$vss = \min{( \frac{SL \bullet SV}{\left | SL \right |}, \frac{SS}{DF} )}$
+
+${f}' = f \times \frac{SS - DF \times vls}{SS - DF \times vss}$
 
 There are two API calls global to the current context that provide control of
 the speed of sound and Doppler factor. `AL_DOPPLER_FACTOR` is a simple scaling
