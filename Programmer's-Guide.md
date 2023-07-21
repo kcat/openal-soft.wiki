@@ -501,7 +501,6 @@ extensions to OpenAL.
 | AL_BITS      | `i`, `iv` | Bit depth of buffer |
 | AL_CHANNELS  | `i`, `iv` | Number of channels in buffer. > 1 is valid, but buffer won’t be positioned when played |
 | AL_SIZE      | `i`, `iv` | Size of buffer in bytes |
-| AL_DATA      | `i`, `iv` | Original location where data was copied from generally useless, as was probably freed after buffer creation |
 
 ### Functions
 * [alGenBuffers](#algenbuffers)
@@ -1013,7 +1012,6 @@ void alGetBufferi(
 	+ `AL_BITS`
 	+ `AL_CHANNELS`
 	+ `AL_SIZE`
-	+ `AL_DATA`
 * value - Pointer to an `ALint` to hold the retrieved data
 
 ##### Possible Error States
@@ -1091,7 +1089,6 @@ void alGetBufferiv(
 	+ `AL_BITS`
 	+ `AL_CHANNELS`
 	+ `AL_SIZE`
-	+ `AL_DATA`
 * values - Pointer to an `ALint` vector to hold the retrieved data
 
 ##### Possible Error States
